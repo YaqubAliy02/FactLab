@@ -1,0 +1,178 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --text: #1c2430;
+  --muted: #6b7686;
+  --line: #e3e7ee;
+  --brand: #1f6feb;
+  --driving: #1a9e5c;
+  --onduty: #e0a100;
+  --offduty: #8a94a3;
+  --sleeper: #3b6fd8;
+  --danger: #d93a3a;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141b;
+    --panel: #171e27;
+    --text: #e6ebf2;
+    --muted: #93a0b2;
+    --line: #26303c;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--brand); color: #fff; font-weight: 700;
+}
+.brand h1 { margin: 0; font-size: 17px; }
+.brand p { margin: 0; color: var(--muted); font-size: 12px; }
+
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat {
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--bg); border: 1px solid var(--line); font-size: 12px;
+}
+.stat b { font-variant-numeric: tabular-nums; }
+
+.banner {
+  padding: 8px 16px;
+  background: var(--danger); color: #fff; font-weight: 600; text-align: center;
+}
+
+/* ---------- Layout ---------- */
+.layout { flex: 1; display: flex; min-height: 0; }
+.sidebar {
+  width: 360px; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  background: var(--panel); border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.map { flex: 1; min-height: 300px; }
+
+@media (max-width: 760px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; max-height: 40vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .map { min-height: 50vh; }
+  .stats { display: none; }
+}
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.tab {
+  flex: 1; padding: 10px; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font: inherit; font-weight: 600; border-bottom: 2px solid transparent;
+}
+.tab.active { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* ---------- Truck list ---------- */
+.truck-list, .order-list { list-style: none; margin: 0; padding: 8px; }
+.truck {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center;
+  padding: 10px; border-radius: var(--radius); cursor: pointer; border: 1px solid transparent;
+}
+.truck:hover { background: var(--bg); }
+.truck.selected { border-color: var(--brand); background: var(--bg); }
+.truck .plate { font-weight: 700; }
+.truck .meta { color: var(--muted); font-size: 12px; }
+.truck .speed { text-align: right; font-variant-numeric: tabular-nums; }
+.truck .warn { color: var(--danger); font-size: 12px; font-weight: 600; }
+
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.s-Driving { background: var(--driving); }
+.s-OnDuty { background: var(--onduty); }
+.s-OffDuty { background: var(--offduty); }
+.s-Sleeper { background: var(--sleeper); }
+
+.badge {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; color: #fff;
+}
+
+/* ---------- Orders ---------- */
+.order { padding: 10px; border-bottom: 1px solid var(--line); }
+.order:last-child { border-bottom: 0; }
+.order .top { display: flex; justify-content: space-between; gap: 8px; }
+.order .code { font-weight: 700; }
+.order .meta { color: var(--muted); font-size: 12px; }
+.o-Created { background: var(--offduty); }
+.o-Assigned { background: var(--onduty); }
+.o-InTransit { background: var(--brand); }
+.o-Delivered { background: var(--driving); }
+.o-Cancelled { background: var(--danger); }
+
+/* ---------- Driver panel ---------- */
+.driver-panel { border-top: 1px solid var(--line); padding: 12px 16px 16px; }
+.driver-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.driver-head h2 { margin: 0; font-size: 16px; }
+.driver-head p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.driver-panel h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.icon-btn {
+  border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer;
+}
+
+.hos { display: grid; gap: 8px; margin-top: 12px; }
+.hos-row { display: grid; grid-template-columns: 110px 1fr 56px; gap: 8px; align-items: center; font-size: 12px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--driving); }
+.bar > span.low { background: var(--onduty); }
+.bar > span.empty { background: var(--danger); }
+.hos-row .val { text-align: right; font-variant-numeric: tabular-nums; }
+
+.log-chart svg { width: 100%; height: auto; display: block; }
+.log-chart text { fill: var(--muted); font-size: 9px; }
+.log-chart .grid { stroke: var(--line); stroke-width: 1; }
+.log-chart .line { stroke: var(--brand); stroke-width: 2.5; fill: none; }
+
+.violation {
+  margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger); font-size: 12px; font-weight: 600;
+}
+
+/* ---------- Map markers ---------- */
+.truck-marker {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 700;
+}
+.truck-marker.violation-ring { box-shadow: 0 0 0 3px var(--danger), 0 1px 4px rgba(0,0,0,.4); }
+.wh-marker {
+  width: 18px; height: 18px; border-radius: 4px;
+  background: #5b3fd1; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  padding: 6px 16px; font-size: 12px; color: var(--muted);
+  background: var(--panel); border-top: 1px solid var(--line);
+}
+.footer a { color: var(--brand); margin-left: auto; }
+.footer code { color: var(--text); }
