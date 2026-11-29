@@ -1,0 +1,7 @@
+# Keep the build context small and never copy local build output or secrets into the image.
+bin/
+obj/
+*.user
+.env
+Dockerfile
+.dockerignore
