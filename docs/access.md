@@ -11,7 +11,7 @@ Who can do what in this repository. Reviewed by the Security Champion. Update it
 | Asilbek Xo'janazarov | @akhujanazarov | Write | QA Lead |
 | Fazlidinov Mavlonbek | @Mavlonbek55 | Write | Technical Writer & Security |
 | Muhammadjon Xolmirzayev | @MuhammadjonX | Collaborator | Instructor (review and grading) |
-| Isfandiyor Madaminov | @isfandiyorTM | Write | Former member. **Remove or keep: decide and update this line.** |
+| Isfandiyor Madaminov | @isfandiyorTM | Write | Inactive member; access kept. His tasks were covered by the Tech Lead (Yoqubjon). |
 
 ## How changes are approved
 - `main` is protected: changes only through a pull request with **1 approval**, no bypassing.
