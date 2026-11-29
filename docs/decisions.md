@@ -19,4 +19,8 @@ Short records of important choices: what we decided, and why.
 ## Template
 | # | Date | Decision | Why | Alternatives considered |
 |---|---|---|---|---|
-| 12 | YYYY-MM-DD | … | … | … |
+| 12 | 2026-11 | GitGuardian password placeholder | The POSTGRES_PASSWORD variable is a placeholder loaded from the git-ignored .env file, not a committed secret | Hardcoding a real password |
+
+### Decision #12: GitGuardian password placeholder
+
+Gitleaks full-history scan result: pending verification.

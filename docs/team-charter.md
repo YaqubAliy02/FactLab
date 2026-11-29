@@ -35,7 +35,7 @@ one command (`docker compose up --build -d`), by the mid-term deadline.
 - The author can explain the change
 
 ## Signed
-- [ ] Yoqubjon Majamolov
-- [ ] Xojiakbar Muxitdinov
-- [ ] Asilbek Xo'janazarov
-- [ ] Fazlidinov Mavlonbek
+- [x] Yoqubjon Majamolov
+- [x] Xojiakbar Muxitdinov
+- [x] Asilbek Xo'janazarov
+- [x] Fazlidinov Mavlonbek
