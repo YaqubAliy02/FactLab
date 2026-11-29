@@ -1,0 +1,81 @@
+# FactLab Fleet: the whole system with one command:
+#   cp .env.example .env
+#   docker compose up --build -d
+#
+# Values like ${POSTGRES_PASSWORD} come from the .env file (never committed).
+
+name: factlab
+
+services:
+  # ---------- PostgreSQL database ----------
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # named volume: data survives container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    # No "ports:" on purpose: the database is reachable only inside the Docker network.
+
+  # ---------- ASP.NET Core API + map dashboard ----------
+  app:
+    build: ./src/FactLab.Api
+    image: factlab-api:${APP_VERSION:-1.0.0}
+    environment:
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Timeout=3;Command Timeout=5"
+      APP_VERSION: ${APP_VERSION:-1.0.0}
+    expose:
+      - "8080"                               # internal only; nginx is the public entrance
+    depends_on:
+      db:
+        condition: service_healthy           # wait until PostgreSQL accepts connections
+    restart: unless-stopped
+    # No container_name and no host port, so "docker compose up --scale app=3" works.
+
+  # ---------- ELD simulator (6 virtual trucks) ----------
+  eld-simulator:
+    build: ./src/FactLab.EldSimulator
+    image: factlab-eld-simulator:${APP_VERSION:-1.0.0}
+    environment:
+      Simulator__ApiBaseUrl: http://nginx    # goes through the load balancer, like real devices
+      Simulator__TimeScale: ${SIM_TIME_SCALE:-60}
+      Simulator__TickSeconds: "2"
+      Simulator__ViolatorTruckId: "6"
+    depends_on:
+      nginx:
+        condition: service_started
+    restart: unless-stopped
+
+  # ---------- Nginx reverse proxy / load balancer ----------
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------- cAdvisor container monitoring ----------
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    restart: unless-stopped
+
+volumes:
+  pgdata:
